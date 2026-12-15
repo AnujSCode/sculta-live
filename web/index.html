@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sculta Live</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 28 10v12L16 29 4 22V10z' fill='%236fb2ff'/%3E%3Cpath d='M16 3 28 10 16 17 4 10z' fill='%23b9dbff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <aside>
+    <header>
+      <span class="brand">Sculta Live</span>
+      <span id="status" class="status"><span class="dot"></span><span id="statusText">Connecting</span></span>
+    </header>
+    <div id="steps" role="listbox" aria-label="Modeling steps"></div>
+    <section id="info" hidden></section>
+  </aside>
+
+  <main>
+    <div id="viewport"></div>
+
+    <div class="toolbar" role="toolbar" aria-label="View">
+      <button id="frameBtn" title="Fit the model in view (F)">Frame <kbd>F</kbd></button>
+      <button data-toggle="edges" title="Show sharp edges (E)">Edges <kbd>E</kbd></button>
+      <button data-toggle="wire" title="Wireframe (W)">Wire <kbd>W</kbd></button>
+      <button data-toggle="grid" title="Ground grid (G)">Grid <kbd>G</kbd></button>
+      <button data-toggle="follow" title="Jump to each new step as it arrives (L)">Live <kbd>L</kbd></button>
+      <button data-toggle="measure" title="Measure: click faces, edges and corners. Two picks measure between them. (M)">Measure <kbd>M</kbd></button>
+      <label class="unit-pick" title="Units for measurements and sizes">
+        <span>Units</span>
+        <select id="unitSelect">
+          <option value="mm">mm</option>
+          <option value="cm">cm</option>
+          <option value="m">m</option>
+          <option value="in">in</option>
+          <option value="ft">ft</option>
+        </select>
+      </label>
+    </div>
+
+    <section id="measurePanel" class="measure" hidden aria-live="polite"></section>
+    <div id="measureLabels" aria-hidden="true"></div>
+    <div id="hoverTip" hidden></div>
+
+    <div id="empty" hidden>
+      <div>
+        <p class="empty-title">Waiting for a model</p>
+        <p>Export a <code>.glb</code> into</p>
+        <p><code id="emptyDir"></code></p>
+        <p class="hint">Each new file appears here as a step.</p>
+      </div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>

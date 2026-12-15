@@ -1,0 +1,6 @@
+# Step files are per-project model output, not part of the viewer.
+models/*
+!models/.gitkeep
+
+# Machine-specific launch config (has absolute paths).
+.claude/
